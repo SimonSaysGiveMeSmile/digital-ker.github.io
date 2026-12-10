@@ -1,0 +1,73 @@
+---
+layout: page
+title: Searchable Digitized Catalogue (beta)
+permalink: /searchable-catalogue/
+---
+<link rel="stylesheet" href="{{ '/public/css/ker-catalogue.css' | relative_url }}">
+
+<div id="ker-app"
+     data-src="{{ '/public/data/ker-catalogue.json' | relative_url }}"
+     data-pdf="{{ '/_pdfs/Digitized-Ker-Catalogue.pdf' | relative_url }}">
+
+  <p class="ker-intro">
+    Search and filter the entries of the
+    <a href="{{ '/02-digitized-catalogue/' | relative_url }}">Digitized Ker Catalogue</a>.
+    Every entry links back to its page in the PDF, which remains the authoritative text.
+  </p>
+
+  <p class="message ker-beta">
+    <strong>Beta.</strong> These records were extracted automatically from the PDF. Superscripts are kept
+    in the Date line (e.g. <em>s. xi<sup>1</sup></em>) but appear flattened elsewhere (e.g. <em>fols 3r-13r</em>),
+    and italics are not kept. The City, Repository and Century filters are derived from the printed
+    Shelfmark and Date. Please check the PDF before citing.
+  </p>
+
+  <form class="ker-controls" role="search" aria-label="Search the catalogue" onsubmit="return false">
+    <div class="ker-field ker-field-q">
+      <label for="ker-q">Search all fields</label>
+      <input type="search" id="ker-q" name="q" autocomplete="off" spellcheck="false"
+             placeholder="e.g. Ælfric, Cotton Julius, Worcester, 104"
+             aria-describedby="ker-q-hint">
+      <small id="ker-q-hint">Words are matched in any order; accents are ignored.</small>
+    </div>
+    <div class="ker-field">
+      <label for="ker-city">City</label>
+      <select id="ker-city" name="city"><option value="">All cities</option></select>
+    </div>
+    <div class="ker-field">
+      <label for="ker-repo">Repository</label>
+      <select id="ker-repo" name="repo"><option value="">All repositories</option></select>
+    </div>
+    <div class="ker-field">
+      <label for="ker-cent">Century (in Date)</label>
+      <select id="ker-cent" name="cent"><option value="">Any century</option></select>
+    </div>
+    <div class="ker-field">
+      <label for="ker-sort">Sort by</label>
+      <select id="ker-sort" name="sort">
+        <option value="ker">Ker number (PDF order)</option>
+        <option value="shelf">Shelfmark</option>
+      </select>
+    </div>
+    <div class="ker-field ker-field-check">
+      <input type="checkbox" id="ker-img" name="img">
+      <label for="ker-img">Has a link to digital images</label>
+    </div>
+    <div class="ker-field ker-field-reset">
+      <button type="button" id="ker-reset">Clear</button>
+    </div>
+  </form>
+
+  <p id="ker-status" class="ker-status" role="status" aria-live="polite">Loading catalogue…</p>
+  <ol id="ker-results" class="ker-results"></ol>
+  <button type="button" id="ker-more" class="ker-more" hidden>Show more</button>
+
+  <p class="ker-download">Data: <a href="{{ '/public/data/ker-catalogue.csv' | relative_url }}">CSV</a> ·
+    <a href="{{ '/public/data/ker-catalogue.json' | relative_url }}">JSON</a>
+    (generated from the PDF; see <code>_tools/ker-catalogue/</code>).</p>
+
+  <noscript><p>This search needs JavaScript. The full catalogue is available as a
+    <a href="{{ '/_pdfs/Digitized-Ker-Catalogue.pdf' | relative_url }}">PDF</a>.</p></noscript>
+</div>
+
+<script src="{{ '/public/js/ker-catalogue.js' | relative_url }}" defer></script>

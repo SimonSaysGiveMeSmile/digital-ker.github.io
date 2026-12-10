@@ -10,5 +10,7 @@ Additional materials for interpreting Ker’s detailed and meticulous findings w
 
 Please notify treharne@stanford.edu if you have questions, corrections, or would like further information.
 
+You can also [search and filter these entries]({{ '/searchable-catalogue/' | relative_url }}) (beta); each search result links back to its page in the PDF below.
+
 ## Digitized *Catalogue of Manuscripts Containing Anglo-Saxon* (No Addenda/Appendix)
 <object data="{{ site.url }}{{ site.baseurl }}/_pdfs/Digitized-Ker-Catalogue.pdf" width="800" height="600"></object>
