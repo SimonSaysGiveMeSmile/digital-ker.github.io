@@ -151,11 +151,11 @@
 }
 .ker-num-k { font-weight: 400; color: var(--ker-muted); }
 /* wide screens: hang the number in the margin, catalogue style */
-@media (min-width: 64em) {
+@media (min-width: 56em) {
   .ker-num {
     position: absolute;
     top: 1.45rem;
-    right: calc(100% + 1.25rem);
+    right: calc(100% + 1rem);
     margin: 0;
     font-family: "PT Serif", Georgia, serif;
     font-size: 1.5rem;
@@ -277,4 +277,45 @@
 
 @media (prefers-reduced-motion: reduce) {
   #ker-app * { transition: none !important; }
+}
+
+/* ---- wide screens: catalogue layout ------------------------------------------
+ * The theme caps pages at 38rem, which suits essays but leaves a search tool
+ * floating in empty space. On this page only, widen the column and put the
+ * filters in a sticky left rail beside the results. */
+@media (min-width: 70em) {
+  body:has(#ker-app) .container { max-width: 64rem; }
+  /* the theme's overflow-x: hidden makes <body> a scroll container, which
+     stops position: sticky; clip hides overflow the same way without that */
+  body:has(#ker-app) { overflow-x: clip; }
+  .page-title { margin-bottom: .75rem; }
+
+  #ker-app {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  .ker-intro, .ker-about, #ker-app noscript { grid-column: 1 / -1; max-width: 40rem; }
+  .ker-about { margin-bottom: 1.5rem; }
+
+  .ker-controls {
+    position: sticky;
+    top: 4rem; /* clears the theme's fixed menu button */
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    margin: 0;
+    gap: .9rem;
+    font-size: .9rem;
+  }
+  #ker-app .ker-field-q input { min-height: 2.6rem; font-size: 1rem; }
+  .ker-filters { grid-template-columns: 1fr; }
+  .ker-field-repo { grid-column: auto; }
+  .ker-options { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .ker-field-sort { justify-content: space-between; }
+  .ker-field-check label { font-size: .9rem; }
+
+  /* room for the hanging Ker numbers, and a reading measure for entries */
+  .ker-main { padding-left: 4rem; max-width: 48rem; }
+  .ker-summary { min-height: 2.25rem; }
 }

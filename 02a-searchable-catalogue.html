@@ -62,6 +62,7 @@ permalink: /searchable-catalogue/
     </div>
   </form>
 
+  <div class="ker-main">
   <div class="ker-summary">
     <p id="ker-status" class="ker-status" role="status" aria-live="polite">Loading catalogue…</p>
     <button type="button" id="ker-reset" class="ker-reset" hidden>Clear search and filters</button>
@@ -73,6 +74,7 @@ permalink: /searchable-catalogue/
     <a href="{{ '/public/data/ker-catalogue.csv' | relative_url }}">CSV</a> or
     <a href="{{ '/public/data/ker-catalogue.json' | relative_url }}">JSON</a>
     (generated from the PDF; see <code>_tools/ker-catalogue/</code>).</p>
+  </div>
 
   <noscript><p>This search needs JavaScript. The full catalogue is available as a
     <a href="{{ '/_pdfs/Digitized-Ker-Catalogue.pdf' | relative_url }}">PDF</a>.</p></noscript>
