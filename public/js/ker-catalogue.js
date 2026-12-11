@@ -196,10 +196,19 @@
     shown = 0;
     renderMore();
     var n = current.length;
-    el.status.textContent = n === entries.length
-      ? 'Showing all ' + n + ' entries.'
-      : n + ' of ' + entries.length + ' entries match.';
+    el.status.innerHTML = n === entries.length
+      ? 'Showing all <strong>' + n + '</strong> entries'
+      : n === 0
+        ? '<strong>No entries match.</strong> Try fewer words or clear a filter.'
+        : '<strong>' + n + '</strong> of ' + entries.length + ' entries match';
+    el.reset.textContent = 'Clear search and filters';
+    el.reset.hidden = !filtersActive();
     writeHash();
+  }
+
+  function filtersActive() {
+    return !!(el.q.value.trim() || el.city.value || el.repo.value || el.cent.value || el.img.checked ||
+      el.sort.value !== 'ker');
   }
 
   function snippet(e, t) {
@@ -244,14 +253,14 @@
       '" target="_blank" rel="noopener">PDF ' + pages + '<span class="ker-sr"> (opens the PDF at this entry)</span></a>';
     var sn = snippet(e, t);
     var meta = [];
-    if (e.date) meta.push('<span><span class="ker-k">Date</span> ' + dateHtml(e, t) + '</span>');
-    if (e.medieval_provenance) meta.push('<span><span class="ker-k">Provenance</span> ' + highlight(e.medieval_provenance, t) + '</span>');
+    if (e.date) meta.push('<dt>Date</dt><dd>' + dateHtml(e, t) + '</dd>');
+    if (e.medieval_provenance) meta.push('<dt>Provenance</dt><dd>' + highlight(e.medieval_provenance, t) + '</dd>');
     var printedNote = e.item_number_printed !== kerLabel(e)
       ? '<p class="ker-small">Item number as printed: “' + esc(e.item_number_printed) + '”</p>' : '';
     var detail =
       printedNote +
       (e.shelfmark_notes ? '<p class="ker-small">' + esc(e.shelfmark_notes) + '</p>' : '') +
-      (e.dimensions ? '<p><span class="ker-k">Dimensions</span> ' + esc(e.dimensions) + '</p>' : '') +
+      (e.dimensions ? '<p><span class="ker-k">Dimensions</span>' + esc(e.dimensions) + '</p>' : '') +
       section('Ker’s Description' + (e.description_note ? ' (' + e.description_note + ')' : ''), paras(e.ker_description)) +
       section('Corrigenda', paras(e.corrigenda)) +
       section('Catalogues and Links', linkList(e.links)) +
@@ -260,17 +269,19 @@
       section('Parker on the Web Bibliography', paras(e.parker_bibliography)) +
       section('Other text', paras(e.other_text)) +
       section('Cross-references from Ker’s place headings', paras((e.index_crossrefs || []).join('\n'))) +
-      '<p>' + pdfLink + '</p>';
+      '';
     li.innerHTML =
       '<article aria-labelledby="ker-h-' + e.seq + '">' +
-      '<h3 class="ker-head" id="ker-h-' + e.seq + '"><span class="ker-num">Ker ' + esc(kerLabel(e)) + '</span> ' +
+      '<h3 class="ker-head" id="ker-h-' + e.seq + '"><span class="ker-num"><span class="ker-num-k">Ker</span> ' +
+      esc(kerLabel(e)) + '</span> ' +
       '<span class="ker-shelf">' + highlight(e.shelfmark || '(no shelfmark)', t) + '</span></h3>' +
       (e.title ? '<p class="ker-title">' + highlight(e.title, t) + '</p>' : '') +
-      (meta.length ? '<p class="ker-meta">' + meta.join('') + '</p>' : '') +
+      (meta.length ? '<dl class="ker-meta">' + meta.join('') + '</dl>' : '') +
       (sn ? '<p class="ker-snippet">' + sn + '</p>' : '') +
-      '<details><summary>Full entry <span class="ker-sr">for Ker ' + esc(kerLabel(e)) + '</span></summary>' +
+      '<details><summary><span class="ker-open-label">Full entry</span><span class="ker-sr"> for Ker ' +
+      esc(kerLabel(e)) + '</span></summary>' +
       '<div class="ker-detail">' + detail + '</div></details>' +
-      '<p class="ker-actions">' + pdfLink + ' · <a href="#ker=' + e.seq + '">Link to this entry</a></p>' +
+      '<p class="ker-actions">' + pdfLink + '<a href="#ker=' + e.seq + '">Link to this entry</a></p>' +
       '</article>';
     return li;
   }
@@ -322,7 +333,9 @@
     renderMore();
     var d = el.results.querySelector('details');
     if (d) d.open = true;
-    el.status.textContent = 'Showing Ker ' + kerLabel(e) + '. Clear or change the search to see all entries.';
+    el.status.innerHTML = 'Showing <strong>Ker ' + esc(kerLabel(e)) + '</strong>, one of ' + entries.length + ' entries';
+    el.reset.textContent = 'Show all entries';
+    el.reset.hidden = false;
     var h = document.getElementById('ker-h-' + e.seq);
     if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   }
@@ -335,6 +348,7 @@
   el.reset.addEventListener('click', function () {
     el.q.value = ''; el.city.value = ''; el.cent.value = ''; el.img.checked = false; el.sort.value = 'ker';
     buildRepoFacet(); el.repo.value = '';
+    el.reset.textContent = 'Clear search and filters';
     apply(); el.q.focus();
   });
   el.more.addEventListener('click', function () {

@@ -1,102 +1,280 @@
-/* Searchable Digitized Ker Catalogue — builds on poole/lanyon (theme-base-08). */
-.ker-intro { margin-bottom: .75rem; }
-.ker-beta { font-size: .85rem; }
+/* Searchable Digitized Ker Catalogue — builds on poole/lanyon (theme-base-08).
+ * Keeps the site's PT Serif / PT Sans pairing and its red (#ac4142); the one
+ * distinctive move is the Ker number set in the left margin, as in a printed
+ * catalogue, on screens wide enough to have a margin. */
+#ker-app {
+  --ker-ink: #313131;
+  --ker-muted: #6a6a6a;
+  --ker-rule: #e5e5e5;
+  --ker-panel: #f7f7f7;
+  --ker-accent: #ac4142;
+  --ker-accent-dark: #8e3536;
+  --ker-mark: #fbe9ad;
+  --ker-sans: "PT Sans", Helvetica, Arial, sans-serif;
+}
 
+.ker-intro { margin-bottom: .5rem; }
+
+/* ---- caveat, collapsed by default ---------------------------------------- */
+.ker-about {
+  margin: 0 0 1.25rem;
+  font-family: var(--ker-sans);
+  font-size: .9rem;
+  color: var(--ker-muted);
+}
+.ker-about summary { cursor: pointer; width: fit-content; }
+.ker-about summary:hover { color: var(--ker-accent); }
+.ker-about p {
+  margin: .5rem 0 0;
+  padding: .75rem 1rem;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: #505050;
+  background: var(--ker-panel);
+  border-left: 3px solid var(--ker-rule);
+}
+
+/* ---- controls -------------------------------------------------------------- */
 .ker-controls {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: .75rem;
-  margin: 1rem 0 .5rem;
-  padding: 1rem;
-  background: #f9f9f9;
-  border: 1px solid #e5e5e5;
-  border-radius: 4px;
-  font-family: "PT Sans", Helvetica, Arial, sans-serif;
-}
-@media (min-width: 38em) {
-  .ker-controls { grid-template-columns: 1fr 1fr; }
-  .ker-field-q { grid-column: 1 / -1; }
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.1rem 1rem;
+  background: var(--ker-panel);
+  border: 1px solid var(--ker-rule);
+  border-radius: 6px;
+  font-family: var(--ker-sans);
 }
 .ker-field { display: flex; flex-direction: column; min-width: 0; }
-.ker-field label { font-size: .85rem; color: #505050; margin-bottom: .2rem; }
-.ker-field small { font-size: .75rem; color: #707070; margin-top: .2rem; }
-.ker-field input[type="search"],
-.ker-field select {
+.ker-field label,
+.ker-field-sort label { font-size: .85rem; color: #505050; margin-bottom: .25rem; }
+.ker-field small { font-size: .78rem; color: var(--ker-muted); margin-top: .3rem; }
+
+#ker-app input[type="search"],
+#ker-app select {
   width: 100%;
   min-height: 2.5rem;
-  padding: .35rem .5rem;
+  padding: .35rem .6rem;
   font: inherit;
   font-size: 1rem; /* >=16px stops iOS zoom on focus */
-  color: #313131;
-  background: #fff;
-  border: 1px solid #b5b5b5;
-  border-radius: 3px;
+  color: var(--ker-ink);
+  background-color: #fff;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+  transition: border-color .15s;
 }
-.ker-field-check { flex-direction: row; align-items: center; gap: .5rem; }
-.ker-field-check label { margin: 0; font-size: .95rem; color: #313131; }
-.ker-field-check input { width: 1.15rem; height: 1.15rem; }
-.ker-field-reset { justify-content: flex-end; }
-.ker-controls button,
+#ker-app select { text-overflow: ellipsis; }
+#ker-app input[type="search"]:hover,
+#ker-app select:hover { border-color: #9a9a9a; }
+
+/* the search box is the main control: larger, with a magnifier */
+#ker-app .ker-field-q input {
+  min-height: 3rem;
+  padding-left: 2.5rem;
+  font-size: 1.1rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat .8rem 50% / 1.1rem;
+}
+.ker-field-q label { font-size: .95rem; color: var(--ker-ink); font-weight: 700; }
+
+.ker-filters { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ker-field-repo { grid-column: 1 / -1; } /* phones: City | Century, then Repository */
+@media (min-width: 38em) {
+  .ker-filters { grid-template-columns: 1fr 1fr 1.6fr; }
+  .ker-field-repo { grid-column: auto; }
+}
+
+.ker-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ker-rule);
+}
+.ker-field-check { display: flex; align-items: center; gap: .5rem; }
+.ker-field-check label { margin: 0; font-size: .95rem; color: var(--ker-ink); cursor: pointer; }
+.ker-field-check input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ker-accent); }
+.ker-field-sort { display: flex; align-items: center; gap: .5rem; }
+.ker-field-sort label { margin: 0; white-space: nowrap; }
+#ker-app .ker-field-sort select { width: auto; min-height: 2.25rem; }
+
+#ker-app :focus-visible { outline: 3px solid var(--ker-accent); outline-offset: 2px; }
+#ker-app input:focus-visible, #ker-app select:focus-visible { outline-offset: 0; border-color: var(--ker-accent); }
+
+/* ---- result count ---------------------------------------------------------- */
+.ker-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin: 0 0 .25rem;
+  font-family: var(--ker-sans);
+}
+.ker-status { margin: 0; font-size: .95rem; color: #505050; }
+.ker-status strong { color: var(--ker-ink); }
+.ker-reset,
 .ker-more {
-  min-height: 2.5rem;
-  padding: .35rem 1rem;
+  min-height: 2.25rem;
+  padding: .3rem .9rem;
   font: inherit;
-  font-family: "PT Sans", Helvetica, Arial, sans-serif;
-  color: #fff;
-  background: #ac4142;
-  border: 0;
-  border-radius: 3px;
+  font-family: var(--ker-sans);
+  font-size: .9rem;
+  color: var(--ker-accent);
+  background: #fff;
+  border: 1px solid currentColor;
+  border-radius: 4px;
   cursor: pointer;
+  transition: background-color .15s, color .15s;
 }
-.ker-controls button:hover, .ker-more:hover { background: #8e3536; }
-#ker-app :focus-visible { outline: 3px solid #ac4142; outline-offset: 2px; }
-#ker-app input:focus-visible, #ker-app select:focus-visible { outline-offset: 0; }
+.ker-reset:hover, .ker-more:hover { color: #fff; background: var(--ker-accent); border-color: var(--ker-accent); }
+.ker-reset[hidden], .ker-more[hidden] { display: none; }
+.ker-more { display: block; margin: 1.5rem auto; padding: .45rem 1.5rem; font-size: 1rem; }
 
-.ker-status { font-family: "PT Sans", Helvetica, Arial, sans-serif; color: #505050; font-size: .9rem; }
-
+/* ---- results ----------------------------------------------------------------- */
 .ker-results { list-style: none; padding: 0; margin: 0; }
-.ker-entry { border-top: 1px solid #e5e5e5; padding: 1rem 0; }
-.ker-head { margin: 0 0 .25rem; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ker-entry { position: relative; border-top: 1px solid var(--ker-rule); padding: 1.35rem 0 1.1rem; }
+.ker-entry:target, .ker-entry.is-single { scroll-margin-top: 1rem; }
+
+.ker-head { margin: 0 0 .3rem; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
 .ker-num {
   display: inline-block;
-  margin-right: .35rem;
-  padding: 0 .4rem;
-  font-size: .85rem;
-  color: #fff;
-  background: #ac4142;
-  border-radius: 3px;
+  margin-right: .4rem;
+  font-family: var(--ker-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ker-accent);
   white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
-.ker-title { margin: 0 0 .25rem; font-style: italic; }
-.ker-meta { margin: 0 0 .35rem; font-size: .9rem; color: #505050; }
-.ker-meta > span { display: block; }
-.ker-k {
-  font-family: "PT Sans", Helvetica, Arial, sans-serif;
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: #707070;
-  margin-right: .25rem;
+.ker-num-k { font-weight: 400; color: var(--ker-muted); }
+/* wide screens: hang the number in the margin, catalogue style */
+@media (min-width: 64em) {
+  .ker-num {
+    position: absolute;
+    top: 1.45rem;
+    right: calc(100% + 1.25rem);
+    margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    text-align: right;
+  }
+  .ker-num-k {
+    display: block;
+    margin-bottom: .15rem;
+    font-family: var(--ker-sans);
+    font-size: .75rem;
+  }
 }
-.ker-snippet { font-size: .9rem; color: #404040; margin: .25rem 0; }
-.ker-entry mark { background: #f6e2a0; color: inherit; padding: 0 .1em; }
-.ker-entry details { margin: .35rem 0; }
+
+.ker-title { margin: 0 0 .5rem; font-style: italic; color: #404040; }
+
+.ker-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .15rem .75rem;
+  margin: 0 0 .5rem;
+  font-size: .92rem;
+}
+.ker-meta dt { font-family: var(--ker-sans); font-size: .85rem; color: var(--ker-muted); padding-top: .1rem; }
+.ker-meta dd { margin: 0; color: var(--ker-ink); }
+
+.ker-k { font-family: var(--ker-sans); font-size: .85rem; color: var(--ker-muted); margin-right: .35rem; }
+
+.ker-snippet {
+  margin: .5rem 0;
+  padding-left: .85rem;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: #505050;
+  border-left: 2px solid var(--ker-rule);
+}
+.ker-entry mark { background: var(--ker-mark); color: inherit; padding: 0 .1em; border-radius: 2px; }
+
+.ker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1.25rem;
+  margin: .5rem 0 0;
+  font-family: var(--ker-sans);
+  font-size: .9rem;
+}
+.ker-actions a { color: var(--ker-muted); }
+.ker-actions a:hover { color: var(--ker-accent); }
+
+/* full entry */
+.ker-entry details { margin: .25rem 0 0; }
 .ker-entry summary {
-  cursor: pointer;
-  font-family: "PT Sans", Helvetica, Arial, sans-serif;
-  color: #ac4142;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   padding: .25rem 0;
+  font-family: var(--ker-sans);
+  font-size: .95rem;
+  color: var(--ker-accent);
+  cursor: pointer;
+  list-style: none;
 }
-.ker-detail { font-size: .95rem; overflow-wrap: anywhere; }
-.ker-detail h4 { margin: 1rem 0 .35rem; font-size: 1rem; color: #313131; }
-.ker-links { margin: 0; }
-.ker-links dt { font-family: "PT Sans", Helvetica, Arial, sans-serif; font-size: .85rem; color: #505050; }
-.ker-links dd { margin: 0 0 .4rem 0; }
-.ker-small { font-size: .85rem; color: #606060; }
-.ker-actions { margin: .25rem 0 0; font-size: .9rem; font-family: "PT Sans", Helvetica, Arial, sans-serif; }
-.ker-more { display: block; margin: 1rem auto; }
+.ker-entry summary::-webkit-details-marker { display: none; }
+.ker-entry summary::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .15s;
+}
+.ker-entry details[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.ker-entry summary:hover { color: var(--ker-accent-dark); text-decoration: underline; }
+.ker-entry details[open] > summary .ker-open-label::after { content: " (hide)"; color: var(--ker-muted); }
+
+.ker-detail {
+  margin: .5rem 0 .25rem;
+  padding: .25rem 0 .25rem 1rem;
+  font-size: .95rem;
+  line-height: 1.65;
+  border-left: 2px solid var(--ker-accent);
+  overflow-wrap: anywhere;
+}
+.ker-detail p { margin-bottom: .75rem; }
+.ker-detail h4 {
+  margin: 1.25rem 0 .4rem;
+  font-family: var(--ker-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ker-ink);
+}
+.ker-detail h4:first-child { margin-top: .25rem; }
+.ker-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .1rem 1rem;
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+}
+@media (min-width: 38em) { .ker-links { grid-template-columns: minmax(8rem, max-content) 1fr; } }
+.ker-links dt { font-family: var(--ker-sans); font-size: .85rem; color: var(--ker-muted); padding-top: .1rem; }
+.ker-links dd { margin: 0 0 .35rem; }
+.ker-small { font-family: var(--ker-sans); font-size: .85rem; color: var(--ker-muted); }
+
 .ker-sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.ker-download { font-size: .85rem; color: #606060; margin-top: 1.5rem; }
+.ker-download {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ker-rule);
+  font-family: var(--ker-sans);
+  font-size: .85rem;
+  color: var(--ker-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ker-app * { transition: none !important; }
+}
